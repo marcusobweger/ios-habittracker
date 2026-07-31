@@ -1,0 +1,73 @@
+//
+//  HomeView.swift
+//  habittracker
+//
+//  Created by Marcus Obweger on 31.07.26.
+//
+
+import SwiftUI
+import SwiftData
+
+/// The main homepage showing the date strip, greeting, and habit card grid.
+struct HomeView: View {
+    @Query(sort: \Habit.createdAt) private var habits: [Habit]
+    @State private var isShowingAddSheet = false
+
+    private let columns = [
+        GridItem(.flexible(), spacing: AppTheme.gridSpacing),
+        GridItem(.flexible(), spacing: AppTheme.gridSpacing)
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.sectionSpacing) {
+            dateStrip
+
+            greetingSection
+
+            habitGrid
+            
+        }
+        .padding(.top, AppTheme.verticalPadding)
+        .sheet(isPresented: $isShowingAddSheet) {
+            AddHabitSheet()
+        }
+    }
+
+    // MARK: - Sections
+
+    private var dateStrip: some View {
+        DateStripView()
+    }
+
+    private var greetingSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(AppTheme.greeting(for: "John"))
+                .font(AppTheme.greetingFont)
+                .foregroundStyle(AppTheme.greetingColor)
+
+            Text("Let's get something\ndone today!")
+                .font(AppTheme.subtitleFont)
+        }
+        .padding(.horizontal, AppTheme.horizontalPadding)
+    }
+
+    private var habitGrid: some View {
+        ScrollView(showsIndicators: false) {
+            LazyVGrid(columns: columns, spacing: AppTheme.gridSpacing) {
+                ForEach(habits) { habit in
+                    HabitCardView(habit: habit)
+                }
+                
+                AddHabitCardView {
+                    isShowingAddSheet = true
+                }
+            }
+            .padding(.horizontal, AppTheme.horizontalPadding)
+        }
+    }
+}
+
+#Preview {
+    HomeView()
+        .modelContainer(for: Habit.self, inMemory: true)
+}

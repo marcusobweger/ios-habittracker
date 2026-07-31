@@ -1,0 +1,65 @@
+//
+//  AppTheme.swift
+//  habittracker
+//
+//  Created by Marcus Obweger on 31.07.26.
+//
+
+import SwiftUI
+
+/// Centralized design tokens for a clean, minimal aesthetic.
+enum AppTheme {
+
+    // MARK: - Corner Radii
+
+    static let cardCornerRadius: CGFloat = 20
+    static let pillCornerRadius: CGFloat = 18
+
+    // MARK: - Spacing
+
+    static let gridSpacing: CGFloat = 14
+    static let sectionSpacing: CGFloat = 24
+    static let horizontalPadding: CGFloat = 16
+    static let verticalPadding: CGFloat = 16
+
+
+    // MARK: - Card
+
+    static let cardMinHeight: CGFloat = 140
+
+    // MARK: - Colors
+
+    static let cardBackground = Color(.systemGray6)
+    static let greetingColor = Color(.systemGray)
+    static let currentDayBackground = Color(.label)
+    static let currentDayForeground = Color(.systemBackground)
+
+    // MARK: - Fonts
+
+    static let greetingFont: Font = .title2
+    static let subtitleFont: Font = .title.bold()
+    static let streakNumberFont: Font = .system(size: 56, weight: .bold, design: .rounded)
+    static let streakLabelFont: Font = .subheadline
+    static let habitNameFont: Font = .subheadline
+    static let dayLabelFont: Font = .caption
+    static let dayNumberFont: Font = .callout.bold()
+
+    // MARK: - Greeting
+
+    /// Returns a time-appropriate greeting for the current hour.
+    static func greeting(for name: String) -> String {
+        let hour = Calendar.current.component(.hour, from: .now)
+        let timeOfDay: String
+        switch hour {
+        case 5..<12:
+            timeOfDay = "Good Morning"
+        case 12..<17:
+            timeOfDay = "Good Afternoon"
+        case 17..<22:
+            timeOfDay = "Good Evening"
+        default:
+            timeOfDay = "Good Night"
+        }
+        return "\(timeOfDay), \(name)"
+    }
+}
