@@ -20,7 +20,6 @@ struct ContentView: View {
                 ReflectPlaceholderView()
             }
         }
-        .tabViewStyle(.tabBarOnly)
         .tint(.primary)
     }
 }

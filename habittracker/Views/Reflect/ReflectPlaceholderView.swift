@@ -16,10 +16,6 @@ struct ReflectPlaceholderView: View {
             description: Text("Daily reflections are coming soon.")
         )
     }
-    
-    private var dateStrip: some View {
-        DateStripView()
-    }
 }
 
 

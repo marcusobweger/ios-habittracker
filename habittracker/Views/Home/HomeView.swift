@@ -12,6 +12,7 @@ import SwiftData
 struct HomeView: View {
     @Query(sort: \Habit.createdAt) private var habits: [Habit]
     @State private var isShowingAddSheet = false
+    @State private var selectedDate: Date?
 
     private let columns = [
         GridItem(.flexible(), spacing: AppTheme.gridSpacing),
@@ -19,15 +20,20 @@ struct HomeView: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: AppTheme.sectionSpacing) {
-            dateStrip
+        NavigationStack {
+            VStack(alignment: .leading, spacing: AppTheme.sectionSpacing) {
+                dateStrip
 
-            greetingSection
+                greetingSection
 
-            habitGrid
-            
+                habitGrid
+                
+            }
+            .padding(.top, AppTheme.verticalPadding)
+            .navigationDestination(item: $selectedDate) { date in
+                DayDetailView(date: date)
+            }
         }
-        .padding(.top, AppTheme.verticalPadding)
         .sheet(isPresented: $isShowingAddSheet) {
             AddHabitSheet()
         }
@@ -36,7 +42,9 @@ struct HomeView: View {
     // MARK: - Sections
 
     private var dateStrip: some View {
-        DateStripView()
+        DateStripView { date in
+            selectedDate = date
+        }
     }
 
     private var greetingSection: some View {
