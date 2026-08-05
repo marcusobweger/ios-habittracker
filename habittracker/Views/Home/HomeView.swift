@@ -13,6 +13,7 @@ struct HomeView: View {
     @Query(sort: \Habit.createdAt) private var habits: [Habit]
     @State private var isShowingAddSheet = false
     @State private var selectedDate: Date?
+    @State private var motivationalPhrase = AppTheme.randomMotivationalPhrase()
 
     private let columns = [
         GridItem(.flexible(), spacing: AppTheme.gridSpacing),
@@ -53,7 +54,7 @@ struct HomeView: View {
                 .font(AppTheme.greetingFont)
                 .foregroundStyle(AppTheme.greetingColor)
 
-            Text("Let's get something\ndone today!")
+            Text(motivationalPhrase)
                 .font(AppTheme.subtitleFont)
         }
         .padding(.horizontal, AppTheme.horizontalPadding)

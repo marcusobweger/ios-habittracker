@@ -62,4 +62,22 @@ enum AppTheme {
         }
         return "\(timeOfDay), \(name)"
     }
+
+    // MARK: - Motivational Phrases
+
+    private static let motivationalPhrases: [String] = [
+        "Let's get something\ndone today!",
+        "One day at a time.\nYou've got this!",
+        "Show up for yourself\ntoday.",
+        "Every streak starts\nwith day one.",
+        "Your future self will\nthank you.",
+        "Build the life you\nwant, habit by habit.",
+        "Keep going - you're\non a roll!",
+        "Make today count.",
+    ]
+
+    /// Returns a random motivational phrase.
+    static func randomMotivationalPhrase() -> String {
+        motivationalPhrases.randomElement() ?? "Let's get something\ndone today!"
+    }
 }
