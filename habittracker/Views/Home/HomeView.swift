@@ -13,6 +13,7 @@ struct HomeView: View {
     @Query(sort: \Habit.createdAt) private var habits: [Habit]
     @State private var isShowingAddSheet = false
     @State private var selectedDate: Date?
+    @State private var habitToEdit: Habit?
     @State private var motivationalPhrase = AppTheme.randomMotivationalPhrase()
 
     private let columns = [
@@ -37,6 +38,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $isShowingAddSheet) {
             AddHabitSheet()
+        }
+        .sheet(item: $habitToEdit) { habit in
+            EditHabitSheet(habit: habit)
         }
     }
 
@@ -65,6 +69,9 @@ struct HomeView: View {
             LazyVGrid(columns: columns, spacing: AppTheme.gridSpacing) {
                 ForEach(habits) { habit in
                     HabitCardView(habit: habit)
+                        .onTapGesture {
+                            habitToEdit = habit
+                        }
                 }
                 
                 AddHabitCardView {

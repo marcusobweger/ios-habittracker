@@ -18,7 +18,7 @@ enum AppTheme {
     // MARK: - Spacing
 
     static let gridSpacing: CGFloat = 14
-    static let sectionSpacing: CGFloat = 24
+    static let sectionSpacing: CGFloat = 16
     static let horizontalPadding: CGFloat = 16
     static let verticalPadding: CGFloat = 16
 
