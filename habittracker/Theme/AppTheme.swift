@@ -10,6 +10,11 @@ import SwiftUI
 /// Centralized design tokens for a clean, minimal aesthetic.
 enum AppTheme {
 
+    // MARK: - Review
+
+    /// The hour (24h format) at which yesterday's review becomes available.
+    static let reviewHour = 6
+
     // MARK: - Corner Radii
 
     static let cardCornerRadius: CGFloat = 20

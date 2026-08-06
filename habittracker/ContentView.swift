@@ -16,8 +16,8 @@ struct ContentView: View {
             Tab("Habits", systemImage: "square.grid.2x2", value: .habits) {
                 HomeView()
             }
-            Tab("Reflect", systemImage: "text.book.closed", value: .reflect) {
-                ReflectPlaceholderView()
+            Tab("Reflect", systemImage: "list.bullet.rectangle.portrait", value: .reflect) {
+                ReflectView()
             }
         }
         .tint(.primary)

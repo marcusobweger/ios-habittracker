@@ -1,0 +1,134 @@
+//
+//  HabitReviewView.swift
+//  habittracker
+//
+//  Created by Marcus Obweger on 06.08.26.
+//
+
+import SwiftUI
+import SwiftData
+
+/// Presents each unreviewed habit one at a time with Yes/No buttons.
+/// Auto-dismisses when all habits for the given date have been reviewed.
+struct HabitReviewView: View {
+    let date: Date
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Query(sort: \Habit.createdAt) private var allHabits: [Habit]
+
+    @State private var unreviewedHabits: [Habit] = []
+    @State private var currentIndex = 0
+
+    private var currentHabit: Habit? {
+        guard currentIndex < unreviewedHabits.count else { return nil }
+        return unreviewedHabits[currentIndex]
+    }
+
+    private var formattedDate: String {
+        date.formatted(date: .complete, time: .omitted)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.verticalPadding) {
+            if let habit = currentHabit {
+                // Habit card — name centered vertically
+                VStack {
+                    Spacer()
+
+                    Text(habit.name)
+                        .font(.title2)
+                        .bold()
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
+
+                    Spacer()
+                }
+                .frame(maxWidth: .infinity)
+                .frame(minHeight: 240)
+                .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+                .padding(.horizontal, AppTheme.horizontalPadding)
+                .padding(.top, 24)
+                .id(habit.id)
+                .transition(.push(from: .trailing))
+
+                Spacer()
+
+                // Question
+                Text("Did you complete \"\(habit.name)\" on that day?")
+                    .font(.title2)
+                    .bold()
+                    .padding(.horizontal, AppTheme.horizontalPadding)
+                
+                
+
+                // Yes/No buttons
+                HStack(spacing: AppTheme.gridSpacing) {
+                    // No button — gray circle with X
+                    Button("No", systemImage: "xmark", action: { recordReview(isCompleted: false) })
+                        .labelStyle(.iconOnly)
+                        .font(.system(size: 32))
+                        .foregroundStyle(.primary)
+                        .frame(width: 72, height: 72)
+                        .background(AppTheme.cardBackground, in: Circle())
+
+                    // Yes button — black circle with checkmark
+                    Button("Yes", systemImage: "checkmark", action: { recordReview(isCompleted: true) })
+                        .labelStyle(.iconOnly)
+                        .font(.system(size: 32))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
+                        .background(.black, in: Capsule())
+                }
+                .padding(.horizontal, AppTheme.horizontalPadding)
+
+                .padding(.bottom, 80)
+            }
+        }
+        .navigationTitle(formattedDate)
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            unreviewedHabits = allHabits.filter { $0.needsReview(for: date) }
+        }
+    }
+
+    private func recordReview(isCompleted: Bool) {
+        guard let habit = currentHabit else { return }
+
+        let calendar = Calendar.current
+        let normalizedDate = calendar.startOfDay(for: date)
+        let entry = HabitEntry(date: normalizedDate, habit: habit, isCompleted: isCompleted)
+        modelContext.insert(entry)
+        try? modelContext.save()
+
+        if currentIndex < unreviewedHabits.count - 1 {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                currentIndex += 1
+            }
+        } else {
+            // Last habit reviewed — auto-dismiss
+            dismiss()
+        }
+    }
+}
+
+#Preview {
+    let container = try! ModelContainer(
+        for: Habit.self, HabitEntry.self,
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+    )
+
+    // Insert sample habits
+    let habits = ["Don't smoke", "Drink 6 glasses of water", "Read 20 pages"]
+    for name in habits {
+        let habit = Habit(name: name, createdAt: Calendar.current.date(byAdding: .day, value: -7, to: .now)!)
+        container.mainContext.insert(habit)
+    }
+    try! container.mainContext.save()
+
+    let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Calendar.current.startOfDay(for: .now))!
+
+    return NavigationStack {
+        HabitReviewView(date: yesterday)
+    }
+    .modelContainer(container)
+}

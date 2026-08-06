@@ -12,9 +12,11 @@ import SwiftData
 final class HabitEntry {
     var date: Date
     var habit: Habit?
+    var isCompleted: Bool
 
-    init(date: Date = .now, habit: Habit? = nil) {
+    init(date: Date = .now, habit: Habit? = nil, isCompleted: Bool = true) {
         self.date = date
         self.habit = habit
+        self.isCompleted = isCompleted
     }
 }
