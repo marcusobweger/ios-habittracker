@@ -18,6 +18,8 @@ struct HabitReviewView: View {
 
     @State private var unreviewedHabits: [Habit] = []
     @State private var currentIndex = 0
+    @State private var isComplete = false
+    @State private var completionPhrase = AppTheme.randomMotivationalPhrase()
 
     private var currentHabit: Habit? {
         guard currentIndex < unreviewedHabits.count else { return nil }
@@ -30,7 +32,40 @@ struct HabitReviewView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.verticalPadding) {
-            if let habit = currentHabit {
+            if isComplete {
+                // Completion screen
+                Spacer()
+
+                VStack(spacing: AppTheme.verticalPadding) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.system(size: 64))
+                        .foregroundStyle(.primary)
+
+                    Text("You're doing great, John!")
+                        .font(.title2)
+                        .bold()
+                        .multilineTextAlignment(.center)
+                    
+                    Text(completionPhrase)
+                        .font(.title2)
+                        
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+
+                Spacer()
+
+                Button(action: dismiss.callAsFunction) {
+                    Text("Keep Going")
+                        .font(AppTheme.greetingFont)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
+                        .background(.black, in: Capsule())
+                }
+                .padding(.horizontal, AppTheme.horizontalPadding)
+                .padding(.bottom, 80)
+
+            } else if let habit = currentHabit {
                 // Habit card — name centered vertically
                 VStack {
                     Spacer()
@@ -59,25 +94,26 @@ struct HabitReviewView: View {
                     .bold()
                     .padding(.horizontal, AppTheme.horizontalPadding)
                 
-                
 
                 // Yes/No buttons
                 HStack(spacing: AppTheme.gridSpacing) {
                     // No button — gray circle with X
-                    Button("No", systemImage: "xmark", action: { recordReview(isCompleted: false) })
-                        .labelStyle(.iconOnly)
-                        .font(.system(size: 32))
-                        .foregroundStyle(.primary)
-                        .frame(width: 72, height: 72)
-                        .background(AppTheme.cardBackground, in: Circle())
+                    Button(action: { recordReview(isCompleted: false) }) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 32))
+                            .foregroundStyle(.primary)
+                            .frame(width: 72, height: 72)
+                            .background(AppTheme.cardBackground, in: Circle())
+                    }
 
-                    // Yes button — black circle with checkmark
-                    Button("Yes", systemImage: "checkmark", action: { recordReview(isCompleted: true) })
-                        .labelStyle(.iconOnly)
-                        .font(.system(size: 32))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
-                        .background(.black, in: Capsule())
+                    // Yes button — black capsule with checkmark
+                    Button(action: { recordReview(isCompleted: true) }) {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 32))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
+                            .background(.black, in: Capsule())
+                    }
                 }
                 .padding(.horizontal, AppTheme.horizontalPadding)
 
@@ -101,12 +137,14 @@ struct HabitReviewView: View {
         try? modelContext.save()
 
         if currentIndex < unreviewedHabits.count - 1 {
-            withAnimation(.easeInOut(duration: 0.3)) {
+            withAnimation(.smooth(duration: 0.3)) {
                 currentIndex += 1
             }
         } else {
-            // Last habit reviewed — auto-dismiss
-            dismiss()
+            // Last habit reviewed — show completion screen
+            withAnimation(.smooth(duration: 0.5)) {
+                isComplete = true
+            }
         }
     }
 }
