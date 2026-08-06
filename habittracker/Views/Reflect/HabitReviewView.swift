@@ -57,13 +57,13 @@ struct HabitReviewView: View {
 
                 Button(action: dismiss.callAsFunction) {
                     Text("Keep Going")
-                        .font(AppTheme.greetingFont)
+                        .font(.headline)
                         .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
+                        .frame(maxWidth: .infinity, minHeight: 56, maxHeight: 56)
                         .background(.black, in: Capsule())
                 }
                 .padding(.horizontal, AppTheme.horizontalPadding)
-                .padding(.bottom, 80)
+                .padding(.bottom, 40)
 
             } else if let habit = currentHabit {
                 // Habit card — name centered vertically
@@ -100,24 +100,24 @@ struct HabitReviewView: View {
                     // No button — gray circle with X
                     Button(action: { recordReview(isCompleted: false) }) {
                         Image(systemName: "xmark")
-                            .font(.system(size: 32))
+                            .font(.system(size: 24))
                             .foregroundStyle(.primary)
-                            .frame(width: 72, height: 72)
+                            .frame(width: 56, height: 56)
                             .background(AppTheme.cardBackground, in: Circle())
                     }
 
                     // Yes button — black capsule with checkmark
                     Button(action: { recordReview(isCompleted: true) }) {
                         Image(systemName: "checkmark")
-                            .font(.system(size: 32))
+                            .font(.system(size: 24))
                             .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
+                            .frame(maxWidth: .infinity, minHeight: 56, maxHeight: 56)
                             .background(.black, in: Capsule())
                     }
                 }
                 .padding(.horizontal, AppTheme.horizontalPadding)
 
-                .padding(.bottom, 80)
+                .padding(.bottom, 40)
             }
         }
         .navigationTitle(formattedDate)

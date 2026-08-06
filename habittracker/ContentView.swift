@@ -16,7 +16,7 @@ struct ContentView: View {
             Tab("Habits", systemImage: "square.grid.2x2", value: .habits) {
                 HomeView()
             }
-            Tab("Reflect", systemImage: "list.bullet.rectangle.portrait", value: .reflect) {
+            Tab("Review", systemImage: "list.bullet.rectangle.portrait", value: .reflect) {
                 ReflectView()
             }
         }

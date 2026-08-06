@@ -83,7 +83,7 @@ struct ReflectView: View {
                     }
                 }
             }
-            .navigationTitle("Reflect")
+            .navigationTitle("Review")
             .navigationDestination(for: Date.self) { date in
                 HabitReviewView(date: date)
             }
