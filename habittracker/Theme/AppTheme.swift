@@ -15,6 +15,24 @@ enum AppTheme {
     /// The hour (24h format) at which yesterday's review becomes available.
     static let reviewHour = 6
 
+    /// The latest calendar day that is currently eligible for review based on the 6 AM cutoff.
+    static var latestReviewableDate: Date {
+        let calendar = Calendar.current
+        let now = Date.now
+        let today = calendar.startOfDay(for: now)
+        let todayReviewTime = calendar.date(
+            bySettingHour: reviewHour, minute: 0, second: 0, of: now
+        )!
+
+        if now >= todayReviewTime {
+            // Past 6 AM today → yesterday is reviewable
+            return calendar.date(byAdding: .day, value: -1, to: today)!
+        } else {
+            // Before 6 AM today → day before yesterday is the latest
+            return calendar.date(byAdding: .day, value: -2, to: today)!
+        }
+    }
+
     // MARK: - Corner Radii
 
     static let cardCornerRadius: CGFloat = 20

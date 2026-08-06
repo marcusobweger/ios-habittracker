@@ -20,21 +20,7 @@ struct ReflectView: View {
     /// filtered by the 6 AM review window.
     private var datesNeedingReview: [Date] {
         let calendar = Calendar.current
-        let now = Date.now
-        let today = calendar.startOfDay(for: now)
-        let todayReviewTime = calendar.date(
-            bySettingHour: AppTheme.reviewHour, minute: 0, second: 0, of: now
-        )!
-
-        // Latest date eligible for review based on the 6 AM cutoff
-        let latestReviewable: Date
-        if now >= todayReviewTime {
-            // Past 6 AM today → yesterday is reviewable
-            latestReviewable = calendar.date(byAdding: .day, value: -1, to: today)!
-        } else {
-            // Before 6 AM today → day before yesterday is the latest
-            latestReviewable = calendar.date(byAdding: .day, value: -2, to: today)!
-        }
+        let latestReviewable = AppTheme.latestReviewableDate
 
         var dates: [Date] = []
 

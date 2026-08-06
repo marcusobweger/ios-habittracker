@@ -27,8 +27,14 @@ struct DayDetailView: View {
         }
     }
     
+    private var isReviewable: Bool {
+        let calendar = Calendar.current
+        let targetStart = calendar.startOfDay(for: date)
+        return targetStart <= AppTheme.latestReviewableDate
+    }
+    
     private var needsReview: Bool {
-        eligibleHabits.contains { $0.needsReview(for: date) }
+        isReviewable && eligibleHabits.contains { $0.needsReview(for: date) }
     }
     
     private var completedCount: Int {
@@ -47,6 +53,12 @@ struct DayDetailView: View {
                     "No Habits Yet",
                     systemImage: "calendar.badge.exclamationmark",
                     description: Text("You didn't have any habits created on this date.")
+                )
+            } else if !isReviewable {
+                ContentUnavailableView(
+                    "Check Back Later",
+                    systemImage: "clock",
+                    description: Text("You can review this day tomorrow at \(AppTheme.reviewHour):00.")
                 )
             } else if needsReview {
                 ContentUnavailableView(
