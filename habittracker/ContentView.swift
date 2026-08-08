@@ -9,18 +9,23 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    @AppStorage("isOnboardingCompleted") private var isOnboardingCompleted = false
     @State private var selectedTab: AppTab = .habits
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            Tab("Habits", systemImage: "square.grid.2x2", value: .habits) {
-                HomeView()
+        if !isOnboardingCompleted {
+            OnboardingView()
+        } else {
+            TabView(selection: $selectedTab) {
+                Tab("Habits", systemImage: "square.grid.2x2", value: .habits) {
+                    HomeView()
+                }
+                Tab("Review", systemImage: "list.bullet.rectangle.portrait", value: .reflect) {
+                    ReflectView()
+                }
             }
-            Tab("Review", systemImage: "list.bullet.rectangle.portrait", value: .reflect) {
-                ReflectView()
-            }
+            .tint(.primary)
         }
-        .tint(.primary)
     }
 }
 

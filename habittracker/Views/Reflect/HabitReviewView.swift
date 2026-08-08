@@ -150,12 +150,12 @@ struct HabitReviewView: View {
         }
 
         if currentIndex < unreviewedHabits.count - 1 {
-            withAnimation(.smooth(duration: 0.3)) {
+            withAnimation(.snappy(duration: 0.3)) {
                 currentIndex += 1
             }
         } else {
             // Last habit reviewed — show completion screen
-            withAnimation(.smooth(duration: 0.5)) {
+            withAnimation(.snappy(duration: 0.5)) {
                 isComplete = true
             }
         }

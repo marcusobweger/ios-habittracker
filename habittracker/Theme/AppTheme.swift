@@ -36,6 +36,7 @@ enum AppTheme {
     // MARK: - Corner Radii
 
     static let cardCornerRadius: CGFloat = 20
+    static let cardCornerRadiusSmall: CGFloat = 12
     static let pillCornerRadius: CGFloat = 18
 
     // MARK: - Spacing
