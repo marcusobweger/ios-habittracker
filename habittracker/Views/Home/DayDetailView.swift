@@ -46,6 +46,8 @@ struct DayDetailView: View {
         }.count
     }
 
+
+
     var body: some View {
         Group {
             if eligibleHabits.isEmpty {
@@ -80,22 +82,10 @@ struct DayDetailView: View {
             } else {
                 VStack(alignment: .leading, spacing: AppTheme.sectionSpacing) {
                     // Progress Bar (Fixed at top)
-                    VStack(spacing: 8) {
-                        HStack {
-                            Text("Completed")
-                                .font(.headline)
-                            Spacer()
-                            Text("\(completedCount) / \(eligibleHabits.count)")
-                                .font(.subheadline.bold())
-                                .foregroundStyle(.secondary)
-                        }
-                        
-                        ProgressView(value: Double(completedCount), total: Double(eligibleHabits.count))
-                            .progressViewStyle(.linear)
-                            .tint(.primary)
-                    }
-                    .padding()
-                    .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+                    AnimatedProgressBar(
+                        completed: completedCount,
+                        total: eligibleHabits.count
+                    )
                     .padding(.horizontal, AppTheme.horizontalPadding)
                     .padding(.top, AppTheme.verticalPadding)
                     

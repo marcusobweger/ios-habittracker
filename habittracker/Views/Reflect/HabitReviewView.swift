@@ -20,6 +20,8 @@ struct HabitReviewView: View {
     @State private var currentIndex = 0
     @State private var isComplete = false
     @State private var completionPhrase = AppTheme.randomMotivationalPhrase()
+    @State private var completedInSession = 0
+
 
     private var currentHabit: Habit? {
         guard currentIndex < unreviewedHabits.count else { return nil }
@@ -34,6 +36,14 @@ struct HabitReviewView: View {
         VStack(alignment: .leading, spacing: AppTheme.verticalPadding) {
             if isComplete {
                 // Completion screen
+                // Progress Bar (Fixed at top)
+                AnimatedProgressBar(
+                    completed: completedInSession,
+                    total: unreviewedHabits.count
+                )
+                .padding(.horizontal, AppTheme.horizontalPadding)
+                .padding(.top, AppTheme.verticalPadding)
+
                 Spacer()
 
                 VStack(spacing: AppTheme.verticalPadding) {
@@ -48,7 +58,6 @@ struct HabitReviewView: View {
                     
                     Text(completionPhrase)
                         .font(.title2)
-                        
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
@@ -135,6 +144,10 @@ struct HabitReviewView: View {
         let entry = HabitEntry(date: normalizedDate, habit: habit, isCompleted: isCompleted)
         modelContext.insert(entry)
         try? modelContext.save()
+        
+        if isCompleted {
+            completedInSession += 1
+        }
 
         if currentIndex < unreviewedHabits.count - 1 {
             withAnimation(.smooth(duration: 0.3)) {

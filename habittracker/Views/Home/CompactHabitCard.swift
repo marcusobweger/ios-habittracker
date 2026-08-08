@@ -26,15 +26,24 @@ struct CompactHabitCard: View {
                     .font(AppTheme.habitNameFont.weight(.semibold))
                     .foregroundStyle(.primary)
                 
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text("\(habit.currentStreak)")
-                        .font(AppTheme.streakLabelFont.bold())
-                        .foregroundStyle(.secondary)
-                
-                    Text("Streak")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                HStack(alignment: .lastTextBaseline, spacing: 12) {
+                    // Streak
+                    HStack(alignment: .lastTextBaseline, spacing: 4) {
+                        Text("\(habit.currentStreak)")
+                            .font(AppTheme.streakLabelFont.bold())
+                        Text("Streak")
+                            .font(.caption)
+                    }
+                    
+                    // Total Completions
+                    HStack(alignment: .lastTextBaseline, spacing: 4) {
+                        Text("\(habit.completionCount)")
+                            .font(AppTheme.streakLabelFont.bold())
+                        Text("Total")
+                            .font(.caption)
+                    }
                 }
+                .foregroundStyle(.secondary)
             }
             
             Spacer()

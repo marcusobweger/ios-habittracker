@@ -14,11 +14,22 @@ struct HabitCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(habit.name)
-                .font(AppTheme.habitNameFont)
-                .foregroundStyle(.primary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+            HStack(alignment: .top) {
+                Text(habit.name)
+                    .font(AppTheme.habitNameFont)
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    
+                Spacer()
+                
+                HStack(spacing: 4) {
+                    Image(systemName: "checkmark.seal.fill")
+                    Text("\(habit.completionCount)")
+                }
+                .font(.caption.bold())
+                .foregroundStyle(.tertiary)
+            }
 
             Spacer()
 
