@@ -25,6 +25,9 @@ struct ContentView: View {
                 }
             }
             .tint(.primary)
+            .onReceive(NotificationCenter.default.publisher(for: .openReviewTab)) { _ in
+                selectedTab = .reflect
+            }
         }
     }
 }
