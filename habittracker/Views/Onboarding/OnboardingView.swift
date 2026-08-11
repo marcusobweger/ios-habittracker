@@ -6,11 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct OnboardingView: View {
     @AppStorage("isOnboardingCompleted") private var isOnboardingCompleted = false
     @AppStorage("userName") private var userName = ""
     @AppStorage("userGoals") private var userGoals = ""
+    @Environment(\.modelContext) private var modelContext
 
     @State private var currentStep = 0
     @State private var selectedGoals: Set<String> = []
@@ -72,6 +74,15 @@ struct OnboardingView: View {
             // Load existing goals if any
             let savedGoals = userGoals.split(separator: ",").map(String.init)
             selectedGoals = Set(savedGoals)
+        }
+        .onChange(of: currentStep) { _, newValue in
+            if newValue == 3 {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.4).delay(0.2)) {
+                    isCompletionVisible = true
+                }
+            } else {
+                isCompletionVisible = false
+            }
         }
     }
     
@@ -247,11 +258,6 @@ struct OnboardingView: View {
             .padding(.bottom, 40)
         }
         .padding(.horizontal, AppTheme.horizontalPadding)
-        .onAppear {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.4).delay(0.2)) {
-                isCompletionVisible = true
-            }
-        }
     }
     
     private func previousStep() {
@@ -268,6 +274,26 @@ struct OnboardingView: View {
     
     private func finishOnboarding() {
         userGoals = selectedGoals.joined(separator: ",")
+        
+        let sampleMap = [
+            "Build new habits": "Read 10 pages",
+            "Quit an addiction": "No smoking",
+            "Be more productive": "Deep work for 2 hours",
+            "Improve health": "Drink 2L of water",
+            "Focus on mental wellbeing": "Meditate for 10 mins"
+        ]
+        
+        // Pick up to 2 selected options to generate habits for
+        let selectedOptions = Array(selectedGoals)
+        let habitsToCreate = Array(selectedOptions.prefix(2))
+        
+        for option in habitsToCreate {
+            if let habitName = sampleMap[option] {
+                let newHabit = Habit(name: habitName)
+                modelContext.insert(newHabit)
+            }
+        }
+        
         withAnimation {
             isOnboardingCompleted = true
         }
