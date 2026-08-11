@@ -11,6 +11,7 @@ import SwiftData
 struct ContentView: View {
     @AppStorage("isOnboardingCompleted") private var isOnboardingCompleted = false
     @State private var selectedTab: AppTab = .habits
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         if !isOnboardingCompleted {
@@ -27,6 +28,16 @@ struct ContentView: View {
             .tint(.primary)
             .onReceive(NotificationCenter.default.publisher(for: .openReviewTab)) { _ in
                 selectedTab = .reflect
+            }
+            .onChange(of: selectedTab) { _, newTab in
+                if newTab == .reflect {
+                    UNUserNotificationCenter.current().setBadgeCount(0) { _ in }
+                }
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active && selectedTab == .reflect {
+                    UNUserNotificationCenter.current().setBadgeCount(0) { _ in }
+                }
             }
         }
     }

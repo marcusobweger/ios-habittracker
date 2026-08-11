@@ -47,6 +47,7 @@ class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.title = "Review Your Day"
         content.body = "It's time to review your day and keep your streaks alive!"
         content.sound = .default
+        content.badge = 1
         
         var dateComponents = DateComponents()
         // Schedule at the exact review hour (e.g., 6:00 AM)
