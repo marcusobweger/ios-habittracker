@@ -14,6 +14,7 @@ struct HabitReviewView: View {
     let date: Date
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("userName") private var userName = "Friend"
     @Query(sort: \Habit.createdAt) private var allHabits: [Habit]
 
     @State private var unreviewedHabits: [Habit] = []
@@ -51,7 +52,7 @@ struct HabitReviewView: View {
                         .font(.system(size: 64))
                         .foregroundStyle(.primary)
 
-                    Text("You're doing great, John!")
+                    Text("You're doing great, \(userName.isEmpty ? "Friend" : userName)!")
                         .font(.title2)
                         .bold()
                         .multilineTextAlignment(.center)
@@ -150,12 +151,12 @@ struct HabitReviewView: View {
         }
 
         if currentIndex < unreviewedHabits.count - 1 {
-            withAnimation(.snappy(duration: 0.3)) {
+            withAnimation(.smooth(duration: 0.3)) {
                 currentIndex += 1
             }
         } else {
             // Last habit reviewed — show completion screen
-            withAnimation(.snappy(duration: 0.5)) {
+            withAnimation(.smooth(duration: 0.5)) {
                 isComplete = true
             }
         }

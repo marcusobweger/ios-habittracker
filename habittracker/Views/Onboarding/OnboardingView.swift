@@ -14,6 +14,7 @@ struct OnboardingView: View {
 
     @State private var currentStep = 0
     @State private var selectedGoals: Set<String> = []
+    @State private var isCompletionVisible = false
     
     let goalsOptions = [
         "Build new habits",
@@ -25,21 +26,47 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack {
-            // Progress Indicator
-            ProgressView(value: Double(currentStep + 1), total: 3.0)
-                .progressViewStyle(.linear)
-                .tint(.primary)
-                .padding(.horizontal, AppTheme.horizontalPadding*8)
-                .padding(.top, AppTheme.verticalPadding)
-                .animation(.snappy(duration: 0.3), value: currentStep)
-
-            TabView(selection: $currentStep) {
-                nameStep.tag(0)
-                goalsStep.tag(1)
-                notificationsStep.tag(2)
+            // Top Bar
+            ZStack {
+                // Progress Indicator (Perfectly centered)
+                ProgressView(value: Double(currentStep + 1), total: 4.0)
+                    .progressViewStyle(.linear)
+                    .tint(.primary)
+                    .padding(.horizontal, AppTheme.horizontalPadding * 6)
+                    .animation(.smooth(duration: 0.3), value: currentStep)
+                
+                // Back Button (Left aligned)
+                HStack {
+                    Button(action: previousStep) {
+                        Image(systemName: "chevron.left")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Color.primary)
+                            .padding(8)
+                            .contentShape(Rectangle())
+                    }
+                    .opacity(currentStep > 0 ? 1 : 0)
+                    .disabled(currentStep == 0)
+                    
+                    Spacer()
+                }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .animation(.snappy(duration: 0.3), value: currentStep)
+            .padding(.horizontal, AppTheme.horizontalPadding)
+            .padding(.top, 8)
+            
+            GeometryReader { geometry in
+                HStack(spacing: 0) {
+                    nameStep
+                        .frame(width: geometry.size.width)
+                    goalsStep
+                        .frame(width: geometry.size.width)
+                    notificationsStep
+                        .frame(width: geometry.size.width)
+                    completionStep
+                        .frame(width: geometry.size.width)
+                }
+                .offset(x: -CGFloat(currentStep) * geometry.size.width)
+                .animation(.smooth(duration: 0.3), value: currentStep)
+            }
         }
         .onAppear {
             // Load existing goals if any
@@ -165,7 +192,7 @@ struct OnboardingView: View {
             Spacer()
             
             VStack(spacing: 16) {
-                Button(action: finishOnboarding) {
+                Button(action: nextStep) {
                     Text("Allow Notifications")
                         .font(.headline)
                         .foregroundStyle(.white)
@@ -173,7 +200,7 @@ struct OnboardingView: View {
                         .background(Color.black, in: Capsule())
                 }
                 
-                Button(action: finishOnboarding) {
+                Button(action: nextStep) {
                     Text("Skip for now")
                         .font(.headline)
                         .foregroundStyle(Color.secondary)
@@ -185,6 +212,49 @@ struct OnboardingView: View {
     }
     
     // MARK: - Actions
+    
+    private var completionStep: some View {
+        VStack(spacing: AppTheme.verticalPadding) {
+            Spacer()
+
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 80))
+                .foregroundStyle(.primary)
+                .scaleEffect(isCompletionVisible ? 1.0 : 0.0)
+                .opacity(isCompletionVisible ? 1.0 : 0.0)
+                .padding(.bottom, 24)
+
+            Text("All done!")
+                .font(.largeTitle.bold())
+
+            Text("You're all set, \(userName).")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+            
+            Spacer()
+
+            Button(action: finishOnboarding) {
+                Text("Start Journey")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(Color.black, in: Capsule())
+            }
+            .padding(.bottom, 40)
+        }
+        .padding(.horizontal, AppTheme.horizontalPadding)
+        .onAppear {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.4).delay(0.2)) {
+                isCompletionVisible = true
+            }
+        }
+    }
+    
+    private func previousStep() {
+        if currentStep > 0 {
+            currentStep -= 1
+        }
+    }
     
     private func nextStep() {
         withAnimation {
