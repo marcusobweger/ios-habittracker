@@ -191,20 +191,12 @@ struct OnboardingView: View {
             
             Spacer()
             
-            VStack(spacing: 16) {
-                Button(action: nextStep) {
-                    Text("Allow Notifications")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(Color.black, in: Capsule())
-                }
-                
-                Button(action: nextStep) {
-                    Text("Skip for now")
-                        .font(.headline)
-                        .foregroundStyle(Color.secondary)
-                }
+            Button(action: nextStep) {
+                Text("Allow Notifications")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(Color.black, in: Capsule())
             }
             .padding(.bottom, 40)
         }
