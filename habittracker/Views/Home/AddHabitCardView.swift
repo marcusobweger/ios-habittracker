@@ -23,7 +23,7 @@ struct AddHabitCardView: View {
                 Spacer()
             }
             .frame(maxWidth: .infinity, minHeight: AppTheme.cardMinHeight)
-            .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+            .background(AppTheme.accentPrimary, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
         }
         .accessibilityLabel("Add new habit")
     }

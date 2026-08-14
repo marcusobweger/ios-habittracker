@@ -28,8 +28,8 @@ struct EditHabitSheet: View {
                             Label("Delete", systemImage: "trash")
                     }
                     .frame(maxWidth: .infinity)
-                    .foregroundStyle(.white)
-                    .listRowBackground(Color.black)
+                    .foregroundStyle(AppTheme.foreground)
+                    .listRowBackground(AppTheme.background)
                 }
             }
             .alert(

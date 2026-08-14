@@ -34,19 +34,19 @@ struct AnimatedProgressBar: View {
                 ZStack(alignment: .leading) {
                     // Background track
                     Capsule()
-                        .fill(Color(.systemGray5))
-                        .frame(height: 6)
+                        .fill(AppTheme.accentPrimary)
+                        .frame(height: 8)
                     
                     // Animated fill
                     Capsule()
-                        .fill(Color.primary)
-                        .frame(width: geometry.size.width * CGFloat(animatedProgress), height: 6)
+                        .fill(AppTheme.background)
+                        .frame(width: max(0, geometry.size.width * CGFloat(animatedProgress)), height: 8)
                 }
             }
             .frame(height: 6)
         }
         .padding()
-        .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+        .background(AppTheme.accentPrimary, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
         .onAppear {
             // Start at 0, then animate to target
             animatedProgress = 0

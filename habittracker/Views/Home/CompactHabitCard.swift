@@ -51,16 +51,15 @@ struct CompactHabitCard: View {
             if isCompletedOnDate {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.title2)
-                    .foregroundStyle(.white)
-                    .background(Circle().fill(.black))
+                    .foregroundStyle(AppTheme.background)
             } else {
                 Image(systemName: "xmark.circle.fill")
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.background)
             }
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+        .background(AppTheme.accentPrimary, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
     }
 }

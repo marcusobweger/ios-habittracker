@@ -33,7 +33,7 @@ struct OnboardingView: View {
                 // Progress Indicator (Perfectly centered)
                 ProgressView(value: Double(currentStep + 1), total: 4.0)
                     .progressViewStyle(.linear)
-                    .tint(.primary)
+                    .tint(AppTheme.background)
                     .padding(.horizontal, AppTheme.horizontalPadding * 6)
                     .animation(.smooth(duration: 0.3), value: currentStep)
                 
@@ -42,7 +42,7 @@ struct OnboardingView: View {
                     Button(action: previousStep) {
                         Image(systemName: "chevron.left")
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(Color.primary)
+                            .foregroundStyle(AppTheme.background)
                             .padding(8)
                             .contentShape(Rectangle())
                     }
@@ -102,7 +102,7 @@ struct OnboardingView: View {
             TextField("Your Name", text: $userName)
                 .font(.title2)
                 .padding()
-                .background(AppTheme.cardBackground, in: .capsule)
+                .background(AppTheme.accentPrimary, in: .capsule)
                 .submitLabel(.next)
                 .onSubmit {
                     if !userName.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -115,9 +115,9 @@ struct OnboardingView: View {
             Button(action: nextStep) {
                 Text("Next")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.foreground)
                     .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(userName.trimmingCharacters(in: .whitespaces).isEmpty ? Color(.systemGray3) : Color.black, in: Capsule())
+                    .background(userName.trimmingCharacters(in: .whitespaces).isEmpty ? AppTheme.accentSecondary : AppTheme.background, in: Capsule())
             }
             .disabled(userName.trimmingCharacters(in: .whitespaces).isEmpty)
             .padding(.bottom, 40)
@@ -151,17 +151,14 @@ struct OnboardingView: View {
                             Spacer()
                             if selectedGoals.contains(goal) {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(.primary)
+                                    .foregroundStyle(AppTheme.background)
                             }
                         }
                         .padding()
-                        .background(
-                            selectedGoals.contains(goal) ? Color.primary.opacity(0.1) : AppTheme.cardBackground,
-                            in: .capsule
-                        )
+                        .background( AppTheme.accentPrimary, in: .capsule)
                         .overlay(
                             Capsule()
-                                .strokeBorder(selectedGoals.contains(goal) ? Color.primary : Color.clear, lineWidth: 2)
+                                .strokeBorder(selectedGoals.contains(goal) ? AppTheme.background : Color.clear, lineWidth: 2)
                         )
                     }
                     .buttonStyle(.plain)
@@ -173,9 +170,9 @@ struct OnboardingView: View {
             Button(action: nextStep) {
                 Text("Next")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.foreground)
                     .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(selectedGoals.isEmpty ? Color(.systemGray3) : Color.black, in: Capsule())
+                    .background(selectedGoals.isEmpty ? AppTheme.accentSecondary : AppTheme.background, in: Capsule())
             }
             .disabled(selectedGoals.isEmpty)
             .padding(.bottom, 40)
@@ -202,7 +199,7 @@ struct OnboardingView: View {
             
             Spacer()
             
-            VStack(spacing: 16) {
+            VStack(spacing: 8) {
                 Button(action: {
                     NotificationManager.shared.requestPermission { _ in
                         nextStep()
@@ -210,18 +207,21 @@ struct OnboardingView: View {
                 }) {
                     Text("Allow Notifications")
                         .font(.headline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppTheme.foreground)
                         .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(Color.black, in: Capsule())
+                        .background(AppTheme.background, in: Capsule())
+                }
+                .padding(.bottom, 40)
+                .overlay(alignment: .bottom) {
+                    Button(action: nextStep) {
+                        Text("Skip for now")
+                            .font(.headline)
+                            .foregroundStyle(AppTheme.accentSecondary)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 40, maxHeight: 40)
                 }
                 
-                Button(action: nextStep) {
-                    Text("Skip for now")
-                        .font(.headline)
-                        .foregroundStyle(Color.secondary)
-                }
             }
-            .padding(.bottom, 40)
         }
         .padding(.horizontal, AppTheme.horizontalPadding)
     }
@@ -251,9 +251,9 @@ struct OnboardingView: View {
             Button(action: finishOnboarding) {
                 Text("Start Journey")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.foreground)
                     .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(Color.black, in: Capsule())
+                    .background(AppTheme.background, in: Capsule())
             }
             .padding(.bottom, 40)
         }

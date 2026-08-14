@@ -53,10 +53,10 @@ enum AppTheme {
 
     // MARK: - Colors
 
-    static let cardBackground = Color(.systemGray6)
-    static let greetingColor = Color(.systemGray)
-    static let currentDayBackground = Color(.label)
-    static let currentDayForeground = Color(.systemBackground)
+    static let accentPrimary = Color(.systemGray6)
+    static let accentSecondary = Color(.systemGray)
+    static let foreground = Color(.systemBackground)
+    static let background = Color(.label)
 
     // MARK: - Fonts
 

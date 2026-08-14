@@ -23,7 +23,7 @@ struct DateStripView: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
+            HStack(spacing: 4) {
                 ForEach(days, id: \.self) { date in
                     DayColumn(
                         date: date,
@@ -57,21 +57,21 @@ private struct DayColumn: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: -2) {
                 Text(dayAbbreviation)
                     .font(AppTheme.dayLabelFont)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(isToday ? AppTheme.foreground : .secondary)
 
                 Text(dayNumber)
                     .font(AppTheme.dayNumberFont)
-                    .foregroundStyle(isToday ? AppTheme.currentDayForeground : .primary)
-                    .frame(width: 36, height: 36)
-                    .background {
-                        if isToday {
-                            Circle()
-                                .fill(AppTheme.currentDayBackground)
-                        }
-                    }
+                    .foregroundStyle(isToday ? AppTheme.foreground : .secondary)
+            }
+            .frame(width: 52, height: 52)
+            .background {
+                if isToday {
+                    Circle()
+                        .fill(AppTheme.background)
+                }
             }
         }
     }

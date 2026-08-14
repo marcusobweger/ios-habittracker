@@ -69,7 +69,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(AppTheme.greeting(for: userName.isEmpty ? "Friend" : userName))
                 .font(AppTheme.greetingFont)
-                .foregroundStyle(AppTheme.greetingColor)
+                .foregroundStyle(AppTheme.accentSecondary)
 
             Text(motivationalPhrase)
                 .font(AppTheme.subtitleFont)

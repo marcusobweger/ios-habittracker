@@ -72,9 +72,9 @@ struct DayDetailView: View {
                     NavigationLink(destination: HabitReviewView(date: date)) {
                         Text("Review Now")
                             .font(.headline)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AppTheme.foreground)
                             .frame(maxWidth: .infinity, minHeight: 56)
-                            .background(.black, in: Capsule())
+                            .background(AppTheme.background, in: Capsule())
                             .padding(.horizontal, AppTheme.horizontalPadding)
                             .padding(.bottom, 40)
                     }

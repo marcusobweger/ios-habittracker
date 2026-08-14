@@ -28,7 +28,7 @@ struct HabitCardView: View {
                     Text("\(habit.completionCount)")
                 }
                 .font(.caption.bold())
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
             }
 
             Spacer()
@@ -47,7 +47,7 @@ struct HabitCardView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, minHeight: AppTheme.cardMinHeight, alignment: .leading)
-        .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+        .background(AppTheme.accentPrimary, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
     }
 }
 

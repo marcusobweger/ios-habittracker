@@ -68,9 +68,9 @@ struct HabitReviewView: View {
                 Button(action: dismiss.callAsFunction) {
                     Text("Keep Going")
                         .font(.headline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppTheme.foreground)
                         .frame(maxWidth: .infinity, minHeight: 56, maxHeight: 56)
-                        .background(.black, in: Capsule())
+                        .background(AppTheme.background, in: Capsule())
                 }
                 .padding(.horizontal, AppTheme.horizontalPadding)
                 .padding(.bottom, 40)
@@ -90,7 +90,7 @@ struct HabitReviewView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: 240)
-                .background(AppTheme.cardBackground, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
+                .background(AppTheme.accentPrimary, in: .rect(cornerRadius: AppTheme.cardCornerRadius))
                 .padding(.horizontal, AppTheme.horizontalPadding)
                 .padding(.top, 24)
                 .id(habit.id)
@@ -113,16 +113,16 @@ struct HabitReviewView: View {
                             .font(.system(size: 24))
                             .foregroundStyle(.primary)
                             .frame(width: 56, height: 56)
-                            .background(AppTheme.cardBackground, in: Circle())
+                            .background(AppTheme.accentPrimary, in: Circle())
                     }
 
                     // Yes button — black capsule with checkmark
                     Button(action: { recordReview(isCompleted: true) }) {
                         Image(systemName: "checkmark")
                             .font(.system(size: 24))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AppTheme.foreground)
                             .frame(maxWidth: .infinity, minHeight: 56, maxHeight: 56)
-                            .background(.black, in: Capsule())
+                            .background(AppTheme.background, in: Capsule())
                     }
                 }
                 .padding(.horizontal, AppTheme.horizontalPadding)
