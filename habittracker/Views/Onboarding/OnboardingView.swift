@@ -139,10 +139,14 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(goalsOptions, id: \.self) { goal in
                     Button(action: {
-                        if selectedGoals.contains(goal) {
-                            selectedGoals.remove(goal)
-                        } else {
-                            selectedGoals.insert(goal)
+                        var transaction = Transaction()
+                        transaction.disablesAnimations = true
+                        withTransaction(transaction) {
+                            if selectedGoals.contains(goal) {
+                                selectedGoals.remove(goal)
+                            } else {
+                                selectedGoals.insert(goal)
+                            }
                         }
                     }) {
                         HStack {
