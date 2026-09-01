@@ -12,7 +12,7 @@ import SwiftData
 struct HomeView: View {
     @Query(sort: \Habit.createdAt) private var habits: [Habit]
     @AppStorage("userName") private var userName = "Friend"
-    @AppStorage("isOnboardingCompleted") private var isOnboardingCompleted = true
+//    @AppStorage("isOnboardingCompleted") private var isOnboardingCompleted = true
     
     @State private var isShowingAddSheet = false
     @State private var selectedDate: Date?
@@ -38,16 +38,16 @@ struct HomeView: View {
             .navigationDestination(item: $selectedDate) { date in
                 DayDetailView(date: date)
             }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        isOnboardingCompleted = false
-                    } label: {
-                        Image(systemName: "arrow.counterclockwise.circle")
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
+//            .toolbar {
+//                ToolbarItem(placement: .topBarTrailing) {
+//                    Button {
+//                        isOnboardingCompleted = false
+//                    } label: {
+//                        Image(systemName: "arrow.counterclockwise.circle")
+//                            .foregroundStyle(.secondary)
+//                    }
+//                }
+//            }
         }
         .sheet(isPresented: $isShowingAddSheet) {
             AddHabitSheet()
