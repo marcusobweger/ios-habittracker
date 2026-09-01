@@ -37,6 +37,8 @@ struct HabitCardView: View {
                 Text("\(habit.currentStreak)")
                     .font(AppTheme.streakNumberFont)
                     .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .contentTransition(.numericText())
             
                 Text("Streak")
