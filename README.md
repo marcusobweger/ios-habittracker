@@ -4,7 +4,7 @@ A iOS habit-tracking app built natively with Swift and SwiftUI. Designed to help
 
 ## Screenshots
 
-<img width="458" height="auto" alt="habit_app_home" src="https://github.com/user-attachments/assets/83529456-f30e-4c19-b26e-6b2a1241c9f5" /><img width="458" height="auto" alt="habit_app_calendar" src="https://github.com/user-attachments/assets/eb1271b8-1eca-452e-bbbc-19800df02b13" />
+<img width="360" height="auto" alt="habit_app_home" src="https://github.com/user-attachments/assets/83529456-f30e-4c19-b26e-6b2a1241c9f5" /><img width="360" height="auto" alt="habit_app_calendar" src="https://github.com/user-attachments/assets/eb1271b8-1eca-452e-bbbc-19800df02b13" />
 
 ## Key Features
 
