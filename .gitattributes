@@ -1,0 +1,2 @@
+# Exclude AI agent skill scripts from GitHub language stats
+.agents/** linguist-vendored
