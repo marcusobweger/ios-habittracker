@@ -1,6 +1,6 @@
 # iOS Habit Tracker
 
-A iOS habit-tracking app built natively with Swift and SwiftUI. Designed to help users build consistent daily routines, track streaks, and monitor personal self-improvement goals—completely offline with no third-party dependencies
+A iOS habit-tracking app built natively with Swift and SwiftUI. Designed to help users build consistent daily routines, track streaks, and monitor personal self-improvement goals
 
 ## Screenshots
 
